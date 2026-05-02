@@ -1,0 +1,319 @@
+{
+  "name": "hermes-sdlc",
+  "displayName": "Hermes SDLC",
+  "description": "AI-driven software development lifecycle pipeline — orchestrate epics across Claude Code, Codex, and Antigravity",
+  "version": "0.1.0",
+  "publisher": "hermes",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "icon": "media/icon.png",
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "clean": "rm -rf dist",
+    "dev": "pnpm build --watch",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "@hermes-sdlc/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.1",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.5.0"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "hermes",
+          "title": "Hermes SDLC",
+          "icon": "$(zap)"
+        }
+      ]
+    },
+    "views": {
+      "hermes": [
+        {
+          "id": "hermes.pipeline",
+          "name": "Pipeline",
+          "contextualTitle": "Hermes Pipeline"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "hermes.refresh",
+        "title": "Refresh Pipeline",
+        "icon": "$(refresh)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.openDashboard",
+        "title": "Open Dashboard",
+        "icon": "$(dashboard)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.openSettings",
+        "title": "Open Settings",
+        "icon": "$(gear)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.advanceEpic",
+        "title": "Advance Epic",
+        "icon": "$(play)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.runPhase",
+        "title": "Run Phase",
+        "icon": "$(play)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.reviewGate",
+        "title": "Review Gate",
+        "icon": "$(bell)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.addFeedback",
+        "title": "Add Feedback",
+        "icon": "$(comment)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.approvePhase",
+        "title": "Approve Phase",
+        "icon": "$(check)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.rejectPhase",
+        "title": "Reject Phase",
+        "icon": "$(x)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.openArtifact",
+        "title": "Open Artifact",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.newEpicFromTracker",
+        "title": "New Epic from Tracker",
+        "icon": "$(add)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.showCapabilities",
+        "title": "Show Capabilities",
+        "icon": "$(info)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.gitlabMRs",
+        "title": "GitLab: Merge Requests",
+        "icon": "$(git-pull-request)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.gitlabPipeline",
+        "title": "GitLab: Pipeline Status",
+        "icon": "$(beaker)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.setupCredentials",
+        "title": "Setup Credentials",
+        "icon": "$(key)",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.testConnection",
+        "title": "Test Connection",
+        "icon": "$(plug)",
+        "category": "Hermes"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "hermes.refresh",
+          "when": "view == hermes.pipeline",
+          "group": "navigation"
+        },
+        {
+          "command": "hermes.openDashboard",
+          "when": "view == hermes.pipeline",
+          "group": "navigation"
+        },
+        {
+          "command": "hermes.newEpicFromTracker",
+          "when": "view == hermes.pipeline",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "hermes.runPhase",
+          "when": "viewItem =~ /phase-(run|rerun)/",
+          "group": "inline"
+        },
+        {
+          "command": "hermes.approvePhase",
+          "when": "viewItem == phase-review",
+          "group": "inline"
+        },
+        {
+          "command": "hermes.rejectPhase",
+          "when": "viewItem == phase-review",
+          "group": "inline"
+        },
+        {
+          "command": "hermes.addFeedback",
+          "when": "viewItem == phase-feedback",
+          "group": "inline"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "hermes.openDashboard",
+        "key": "ctrl+shift+d",
+        "mac": "cmd+shift+d"
+      },
+      {
+        "command": "hermes.refresh",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r"
+      },
+      {
+        "command": "hermes.advanceEpic",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a"
+      }
+    ],
+    "configuration": {
+      "title": "Hermes SDLC",
+      "properties": {
+        "hermes.epicsPath": {
+          "type": "string",
+          "default": "docs/sdlc/epics",
+          "description": "Relative path to the epics folder"
+        },
+        "hermes.autoConfigureMcp": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-configure MCP settings for AI agents"
+        },
+        "hermes.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Gemini API key for autonomous phase execution. Used when dispatching to Antigravity.",
+          "markdownDescription": "Gemini API key for autonomous phase execution. [Get one here](https://aistudio.google.com/apikey)"
+        },
+        "hermes.gitlab.baseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "GitLab instance URL (e.g. https://gitlab.com or https://gitlab.mycompany.com)"
+        },
+        "hermes.gitlab.token": {
+          "type": "string",
+          "default": "",
+          "description": "GitLab Personal Access Token (scopes: api, read_user)",
+          "markdownDescription": "GitLab Personal Access Token. [Create one here](https://gitlab.com/-/user_settings/personal_access_tokens) with scopes: `api`, `read_user`"
+        },
+        "hermes.gitlab.projectId": {
+          "type": "string",
+          "default": "",
+          "description": "GitLab Project ID (numeric) or path (group/project). Leave empty to set per-workspace."
+        },
+        "hermes.youtrack.baseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "YouTrack instance URL (e.g. https://youtrack.mycompany.com)"
+        },
+        "hermes.youtrack.token": {
+          "type": "string",
+          "default": "",
+          "description": "YouTrack Permanent Token",
+          "markdownDescription": "YouTrack Permanent Token. Create one in Profile → Authentication → New Token."
+        },
+        "hermes.jira.baseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Jira instance URL (e.g. https://mycompany.atlassian.net)"
+        },
+        "hermes.jira.token": {
+          "type": "string",
+          "default": "",
+          "description": "Jira API Token",
+          "markdownDescription": "**Cloud**: Base64 of `email:api_token` ([create token](https://id.atlassian.com/manage-profile/security/api-tokens)). **Server/DC**: Bearer token from Personal Access Tokens."
+        },
+        "hermes.models.mode": {
+          "type": "string",
+          "enum": [
+            "default",
+            "manual",
+            "auto"
+          ],
+          "default": "default",
+          "description": "Model selection mode",
+          "markdownDescription": "**default**: Use IDE/agent default model. **manual**: Choose model per role. **auto**: Smart pick best model per role.",
+          "enumDescriptions": [
+            "Use the default model from your IDE/agent — zero config",
+            "Manually assign a specific model to each SDLC role",
+            "Automatically pick the best model for each role based on provider"
+          ]
+        },
+        "hermes.models.provider": {
+          "type": "string",
+          "enum": [
+            "anthropic",
+            "openai",
+            "google"
+          ],
+          "default": "anthropic",
+          "description": "Preferred AI provider for auto mode"
+        },
+        "hermes.models.roles.po": {
+          "type": "string",
+          "default": "",
+          "description": "Model for Product Owner role (manual mode)"
+        },
+        "hermes.models.roles.tech-lead": {
+          "type": "string",
+          "default": "",
+          "description": "Model for Tech Lead role (manual mode)"
+        },
+        "hermes.models.roles.developer": {
+          "type": "string",
+          "default": "",
+          "description": "Model for Developer role (manual mode)"
+        },
+        "hermes.models.roles.qa": {
+          "type": "string",
+          "default": "",
+          "description": "Model for QA Engineer role (manual mode)"
+        },
+        "hermes.models.roles.release-manager": {
+          "type": "string",
+          "default": "",
+          "description": "Model for Release Manager role (manual mode)"
+        }
+      }
+    }
+  }
+}

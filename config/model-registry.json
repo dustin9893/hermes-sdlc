@@ -1,0 +1,49 @@
+{
+  "_comment": "Athena Model Registry — Edit this file when new models release. No rebuild needed.",
+  "_updated": "2025-05-02",
+  "tiers": {
+    "reasoning": {
+      "_description": "Complex analysis, architecture, review — needs deep reasoning",
+      "anthropic": ["claude-opus-4-20250514", "claude-sonnet-4-20250514"],
+      "openai": ["o3", "o4-mini", "gpt-4.1"],
+      "google": ["gemini-2.5-pro", "gemini-2.5-flash-preview-05-20"]
+    },
+    "balanced": {
+      "_description": "Code generation, testing, general work",
+      "anthropic": ["claude-sonnet-4-20250514", "claude-haiku-3-5-20241022"],
+      "openai": ["gpt-4.1", "gpt-4.1-mini"],
+      "google": ["gemini-2.5-flash-preview-05-20", "gemini-2.0-flash"]
+    },
+    "fast": {
+      "_description": "Formatting, simple edits, boilerplate",
+      "anthropic": ["claude-haiku-3-5-20241022"],
+      "openai": ["gpt-4.1-mini", "gpt-4.1-nano"],
+      "google": ["gemini-2.0-flash", "gemini-2.0-flash-lite"]
+    }
+  },
+  "roleTiers": {
+    "po": "reasoning",
+    "tech-lead": "reasoning",
+    "developer": "balanced",
+    "qa": "balanced",
+    "release-manager": "fast"
+  },
+  "agentCapabilities": {
+    "_comment": "What each agent/IDE can actually do with model hints",
+    "claude-code": {
+      "canSwitchModel": true,
+      "switchMethod": "Uses /model command or CLAUDE_MODEL env var",
+      "knownModels": ["claude-opus-4-20250514", "claude-sonnet-4-20250514", "claude-haiku-3-5-20241022"]
+    },
+    "antigravity": {
+      "canSwitchModel": false,
+      "switchMethod": "Model is determined by the Antigravity server configuration",
+      "knownModels": []
+    },
+    "codex": {
+      "canSwitchModel": true,
+      "switchMethod": "Uses --model flag or OPENAI_MODEL env var",
+      "knownModels": ["o3", "o4-mini", "gpt-4.1", "gpt-4.1-mini"]
+    }
+  }
+}

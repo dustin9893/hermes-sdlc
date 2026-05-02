@@ -1,0 +1,16 @@
+{
+  "name": "hermes-sdlc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hermes SDLC — AI-driven software development lifecycle pipeline",
+  "license": "MIT",
+  "scripts": {
+    "build": "pnpm -r build",
+    "clean": "pnpm -r clean",
+    "dev": "pnpm -r --parallel dev",
+    "lint": "pnpm -r lint"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
