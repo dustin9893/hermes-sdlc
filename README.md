@@ -26,6 +26,12 @@
 
 Hermes SDLC is a **zero-click pipeline orchestrator** that drives your entire software development lifecycle through AI agents. Define an epic, click play, and watch as specialized agents autonomously execute each phase — from product planning through deployment.
 
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Hermes Dashboard" width="800" />
+  <br/>
+  <em>Dashboard view — pipeline progress at a glance with inline approve/reject controls</em>
+</p>
+
 It works with **multiple AI coding agents** simultaneously:
 
 | Agent | Dispatch Method |
